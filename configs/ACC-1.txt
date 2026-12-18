@@ -1,0 +1,145 @@
+Current configuration : 1842 bytes
+version 15.0
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service password-encryption
+hostname ACC-1
+enable secret 5 <removed>
+username operator privilege 15 secret 9 <removed>
+ip domain-name small-office.example
+no ip routing
+vlan 10
+ name USERS
+vlan 20
+ name VOICE
+vlan 30
+ name CCTV
+vlan 40
+ name VISITOR
+vlan 50
+ name SERVICES
+vlan 99
+ name MANAGEMENT
+!
+interface GigabitEthernet1/0/1
+ description PC-1A
+ no shutdown
+ switchport access vlan 10
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/2
+ description PC-1B
+ no shutdown
+ switchport access vlan 10
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/3
+ description PHONE-1
+ no shutdown
+ switchport access vlan 20
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/4
+ description CAM-1
+ no shutdown
+ switchport access vlan 30
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/5
+ description AP-1
+ no shutdown
+ switchport access vlan 40
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/6
+ description SERVICES
+ no shutdown
+ switchport access vlan 50
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/7
+ no shutdown
+ switchport mode access
+!
+interface GigabitEthernet1/0/8
+ no shutdown
+ switchport mode access
+!
+interface GigabitEthernet1/0/9
+ no shutdown
+ switchport mode access
+!
+interface GigabitEthernet1/0/10
+ no shutdown
+ switchport mode access
+!
+interface GigabitEthernet1/0/11
+ no shutdown
+ switchport mode access
+!
+interface GigabitEthernet1/0/12
+ no shutdown
+ switchport mode access
+!
+interface GigabitEthernet1/0/13
+ no shutdown
+ switchport mode access
+!
+interface GigabitEthernet1/0/14
+ no shutdown
+ switchport mode access
+!
+interface GigabitEthernet1/0/15
+ no shutdown
+ switchport mode access
+!
+interface GigabitEthernet1/0/16
+ no shutdown
+ switchport trunk allowed vlan 10,20,30,40,50,99
+ switchport mode trunk
+!
+interface GigabitEthernet1/0/17
+ no shutdown
+ switchport mode access
+!
+interface GigabitEthernet1/0/18
+ no shutdown
+ switchport mode access
+!
+interface Console
+ no shutdown
+ switchport mode access
+!
+interface Vlan99
+ no shutdown
+ ip address 10.9.99.11 255.255.255.0
+!
+interface Vlan1
+ shutdown
+!
+spanning-tree mode rapid-pvst
+!
+spanning-tree vlan 10,20,30,40,50,99 priority 4096
+ntp server 10.9.50.10
+logging trap 6
+logging host 10.9.50.10
+access-list VTY-MGMT permit 10.9.50.10 0.0.0.0
+ip default-gateway 10.9.99.1
+line vty 0 15
+ access-class VTY-MGMT in
+ exec-timeout 10 0
+ login authentication default
+ transport input ssh
+end

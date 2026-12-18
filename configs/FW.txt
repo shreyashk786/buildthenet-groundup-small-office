@@ -1,0 +1,64 @@
+: Saved
+:
+ASA Version 9.2(4)
+!
+hostname FW
+names
+!
+interface GigabitEthernet1/1
+ nameif outside
+ security-level 0
+ ip address 203.0.113.2 255.255.255.252
+!
+interface GigabitEthernet1/2
+ nameif inside
+ security-level 100
+ ip address 10.0.250.1 255.255.255.252
+!
+interface GigabitEthernet1/3
+ no nameif
+ no security-level
+ no ip address
+!
+interface GigabitEthernet1/4
+ no nameif
+ no security-level
+ no ip address
+!
+interface GigabitEthernet1/5
+ no nameif
+ no security-level
+ no ip address
+!
+interface GigabitEthernet1/6
+ no nameif
+ no security-level
+ no ip address
+!
+interface GigabitEthernet1/7
+ no nameif
+ no security-level
+ no ip address
+!
+interface GigabitEthernet1/8
+ no nameif
+ no security-level
+ no ip address
+!
+interface Management1/1
+ no nameif
+ no security-level
+ no ip address
+!
+object network LOCAL-NETS
+ subnet 10.0.0.0 255.0.0.0
+access-list OUTSIDE_IN extended deny ip any any
+!
+object network LOCAL-NETS
+ nat (inside,outside) dynamic interface
+access-group OUTSIDE_IN in interface outside
+route outside 0.0.0.0 0.0.0.0 203.0.113.1 1
+route inside 10.0.0.0 255.0.0.0 10.0.250.2 1
+!
+Cryptochecksum:d41d8cd98f00b204e9800998ecf8427e
+: end

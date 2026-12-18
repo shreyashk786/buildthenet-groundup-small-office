@@ -1,0 +1,85 @@
+Current configuration : 1842 bytes
+version 15.0
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service password-encryption
+hostname EDGE
+enable secret 5 <removed>
+username operator privilege 15 secret 9 <removed>
+ip domain-name small-office.example
+!
+interface GigabitEthernet0/0/0
+ no shutdown
+ ip address 10.0.250.2 255.255.255.252
+!
+interface GigabitEthernet0/0/1
+ no shutdown
+!
+interface Console
+ no shutdown
+ switchport mode access
+!
+interface GigabitEthernet0/0/1.10
+ no shutdown
+ ip address 10.9.10.1 255.255.255.0
+ ip access-group USER-IN in
+ encapsulation dot1q
+!
+interface GigabitEthernet0/0/1.20
+ no shutdown
+ ip address 10.9.20.1 255.255.255.0
+ ip access-group VOICE-IN in
+ encapsulation dot1q
+!
+interface GigabitEthernet0/0/1.30
+ no shutdown
+ ip address 10.9.30.1 255.255.255.0
+ ip access-group CAM-IN in
+ encapsulation dot1q
+!
+interface GigabitEthernet0/0/1.40
+ no shutdown
+ ip address 10.9.40.1 255.255.255.0
+ ip access-group GUEST-IN in
+ encapsulation dot1q
+!
+interface GigabitEthernet0/0/1.99
+ no shutdown
+ ip address 10.9.99.1 255.255.255.0
+ encapsulation dot1q
+!
+interface GigabitEthernet0/0/1.50
+ no shutdown
+ ip address 10.9.50.1 255.255.255.0
+ encapsulation dot1q
+!
+ip dhcp pool VISITOR
+ network 10.9.40.0 255.255.255.0
+ default-router 10.9.40.1
+ dns-server 1.1.1.1
+ lease 1
+ip route 0.0.0.0 0.0.0.0 10.0.250.1
+ntp server 10.9.50.10
+logging trap 6
+logging host 10.9.50.10
+access-list GUEST-IN permit udp any any eq 67
+access-list GUEST-IN deny ip any 10.0.0.0 0.255.255.255
+access-list GUEST-IN deny ip any 172.16.0.0 0.15.255.255
+access-list GUEST-IN deny ip any 192.168.0.0 0.0.255.255
+access-list GUEST-IN permit ip any any
+access-list CAM-IN permit ip any host 10.9.50.10
+access-list CAM-IN deny ip any any
+access-list VOICE-IN permit ip any host 10.9.50.10
+access-list VOICE-IN deny ip any any
+access-list USER-IN permit ip any host 10.9.50.10
+access-list USER-IN deny ip any 10.0.0.0 0.255.255.255
+access-list USER-IN deny ip any 172.16.0.0 0.15.255.255
+access-list USER-IN deny ip any 192.168.0.0 0.0.255.255
+access-list USER-IN permit ip any any
+access-list VTY-MGMT permit 10.9.50.10 0.0.0.0
+line vty 0 15
+ access-class VTY-MGMT in
+ exec-timeout 10 0
+ login authentication default
+ transport input ssh
+end
